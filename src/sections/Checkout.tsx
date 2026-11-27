@@ -17,7 +17,7 @@ type Campo = 'nombre' | 'telefono' | 'direccion' | 'pagado';
 
 export function Checkout() {
   const { config } = useStore();
-  const { lineas, total, hayAConsultar, checkoutAbierto, setCheckoutAbierto, setAbierto, vaciar } = useCart();
+  const { lineas, total, hayAConsultar, soloConsulta, checkoutAbierto, setCheckoutAbierto, setAbierto, vaciar } = useCart();
   const { retiro, domicilio } = config.entrega;
   const [cliente, setCliente] = useLocalStorage('puntonieve:cliente', { nombre: '', telefono: '', direccion: '' });
   const [paso, setPaso] = useState<Paso>(1);
@@ -57,12 +57,12 @@ export function Checkout() {
   const datos: DatosPedido = { numero, nombre: cliente.nombre.trim(), telefono: cliente.telefono.trim(), entrega, direccion: cliente.direccion.trim(), observaciones };
 
   const enviar = () => {
-    if (!pagado) {
+    if (!pagado && !soloConsulta) {
       setErrores({ pagado: 'Confirmá que realizaste la transferencia para continuar' });
       enfocarPrimerError({ pagado: 'x' }, '[role=dialog]');
       return;
     }
-    abrirWhatsApp(config.whatsapp.numero, mensajePedido(datos, lineas, total, config));
+    abrirWhatsApp(config.whatsapp.numero, mensajePedido(datos, lineas, total, config, soloConsulta));
     setPaso(3);
   };
 
@@ -81,10 +81,10 @@ export function Checkout() {
         ))}
       </ul>
       <div className="mt-3 flex items-end justify-between border-t border-dashed border-nieve-100 pt-3">
-        <span className="font-semibold text-nieve-700">Total a pagar</span>
-        <span className="font-display text-2xl font-bold text-nieve-900">{precio(total)}</span>
+        <span className="font-semibold text-nieve-700">Total</span>
+        <span className="font-display text-2xl font-bold text-nieve-900">{soloConsulta ? 'A confirmar' : precio(total)}</span>
       </div>
-      {hayAConsultar && <p className="mt-1 text-xs text-oro-700">Incluye productos con precio a confirmar por WhatsApp.</p>}
+      {hayAConsultar && <p className="mt-1 text-xs text-oro-700">{soloConsulta ? 'Te confirmamos el total por WhatsApp.' : 'Incluye productos con precio a confirmar por WhatsApp.'}</p>}
       {entrega === 'domicilio' && domicilio.costo == null && <p className="mt-1 text-xs text-nieve-500">El costo de envío se coordina por WhatsApp.</p>}
       {entrega === 'domicilio' && domicilio.costo != null && <p className="mt-1 text-xs text-nieve-500">Envío: {precio(domicilio.costo)} (no incluido en el total).</p>}
     </div>
@@ -120,7 +120,7 @@ export function Checkout() {
           <div className="flex gap-3 pb-1">
             <button onClick={() => setPaso(1)} className="btn-borde px-4" aria-label="Volver"><ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Volver</span></button>
             <button onClick={enviar} className="btn-whatsapp flex-1 py-3.5 text-[0.88rem] leading-tight sm:py-4 sm:text-base">
-              <MessageCircle className="h-5 w-5 shrink-0" /> Enviar pedido y comprobante por WhatsApp
+              <MessageCircle className="h-5 w-5 shrink-0" /> {soloConsulta ? 'Enviar pedido por WhatsApp' : 'Enviar pedido y comprobante por WhatsApp'}
             </button>
           </div>
         ) : undefined
@@ -169,14 +169,21 @@ export function Checkout() {
           {paso === 2 && (
             <div className="grid gap-6 md:grid-cols-[1fr_17rem]">
               <div className="space-y-5">
+                {soloConsulta ? (
+                  <p className="text-nieve-700">
+                    Los precios de tu pedido <strong>se confirman por WhatsApp</strong>. Cuando te pasemos el total, transferilo a esta cuenta y envianos el comprobante en el mismo chat:
+                  </p>
+                ) : (
                 <p className="text-nieve-700">
                   Transferí <strong className="font-display text-xl text-nieve-900">{precio(total)}</strong> a la siguiente cuenta
                   {entrega === 'domicilio' && domicilio.costo == null && ' (el envío se coordina aparte)'}:
                 </p>
+                )}
                 <DatosBancarios />
                 <p className="flex gap-2 rounded-2xl bg-oro-50 p-4 text-sm font-medium text-oro-700">
                   <Paperclip className="mt-0.5 h-4 w-4 shrink-0" /> {config.pago.indicacion}
                 </p>
+                {!soloConsulta && (<>
                 <label
                   data-campo="pagado"
                   tabIndex={-1}
@@ -188,6 +195,7 @@ export function Checkout() {
                   </span>
                 </label>
                 {errores.pagado && <p className="-mt-3 text-sm font-medium text-frutilla-600">{errores.pagado}</p>}
+                </>)}
               </div>
               <div className="md:sticky md:top-0 md:self-start">{resumen}</div>
             </div>
@@ -204,11 +212,11 @@ export function Checkout() {
               </p>
               <ol className="mt-6 space-y-3 rounded-3xl bg-white p-5 text-left text-sm text-nieve-700 shadow-sm">
                 <li className="flex gap-3"><Num n={1} /> Enviá el mensaje que se cargó en el chat.</li>
-                <li className="flex gap-3"><Num n={2} /> <span><strong>Adjuntá la imagen o archivo del comprobante</strong> de la transferencia (no se envía automáticamente).</span></li>
+                <li className="flex gap-3"><Num n={2} /> {soloConsulta ? <span>Te respondemos con el total. <strong>Transferí y adjuntá el comprobante</strong> en el mismo chat.</span> : <span><strong>Adjuntá la imagen o archivo del comprobante</strong> de la transferencia (no se envía automáticamente).</span>}</li>
                 <li className="flex gap-3"><Num n={3} /> Esperá nuestra respuesta: ahí tu pedido queda confirmado.</li>
               </ol>
               <div className="mt-6 flex flex-col gap-3">
-                <button onClick={() => abrirWhatsApp(config.whatsapp.numero, mensajePedido(datos, lineas, total, config))} className="btn-whatsapp py-4">
+                <button onClick={() => abrirWhatsApp(config.whatsapp.numero, mensajePedido(datos, lineas, total, config, soloConsulta))} className="btn-whatsapp py-4">
                   <MessageCircle className="h-5 w-5" /> Volver a abrir WhatsApp
                 </button>
                 <button onClick={() => { vaciar(); cerrar(); }} className="btn-borde py-4">Terminar y vaciar carrito</button>

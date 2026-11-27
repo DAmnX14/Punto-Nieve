@@ -37,8 +37,8 @@ export function Destacados() {
                   <h3 className="text-xl font-semibold text-nieve-900">{p.nombre}</h3>
                   <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-nieve-600">{p.descripcion}</p>
                   <div className="mt-4 flex items-center justify-between gap-3">
-                    <span className="font-display text-2xl font-bold text-nieve-900">{precio(p.precio)}</span>
-                    <BotonAgregar producto={p} className="px-4 py-2.5 text-sm" />
+                    <span className={`whitespace-nowrap font-display font-bold text-nieve-900 ${p.precio == null ? 'text-lg' : 'text-2xl'}`}>{precio(p.precio)}</span>
+                    <BotonAgregar producto={p} className="shrink-0 px-4 py-2.5 text-sm" />
                   </div>
                 </div>
               </article>

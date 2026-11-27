@@ -16,7 +16,7 @@ export function Categorias() {
   const { irACategoria } = useUI();
   const destacados = productos.filter((p) => p.destacado).length;
   const lista = [
-    ...categorias.map((c) => ({ ...c, n: productos.filter((p) => p.categoria === c.id).length })),
+    ...categorias.map((c) => ({ ...c, n: productos.filter((p) => p.categoria === c.id).length })).filter((c) => c.n > 0),
     { id: 'destacados', nombre: 'Productos destacados', emoji: '⭐', n: destacados },
   ];
 
@@ -36,7 +36,7 @@ export function Categorias() {
                 </span>
                 <span className="mt-4 font-display text-lg font-semibold leading-tight text-nieve-900 md:text-xl">{c.nombre}</span>
                 <span className="mt-1 text-sm text-nieve-500">
-                  {c.n > 0 ? `${c.n} ${c.n === 1 ? 'producto' : 'productos'}` : 'Próximamente'}
+                  {`${c.n} ${c.n === 1 ? 'producto' : 'productos'}`}
                 </span>
                 <ArrowUpRight className="absolute right-4 top-4 h-5 w-5 text-nieve-400 opacity-0 transition group-hover:opacity-100" />
               </button>

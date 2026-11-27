@@ -60,7 +60,7 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
         <h3 className="mt-1.5 text-xl font-semibold leading-snug text-nieve-900">{producto.nombre}</h3>
         <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-nieve-600">{producto.descripcion}</p>
         <div className="mt-4 flex items-baseline gap-2">
-          <span className={`font-display text-2xl font-bold ${producto.precio == null ? 'text-lg text-nieve-600' : 'text-nieve-900'}`}>
+          <span className={`font-display text-2xl font-bold ${producto.precio == null ? "text-lg text-nieve-600" : "text-nieve-900"}`}>
             {precio(producto.precio)}
           </span>
           {producto.precioAnterior && producto.precio != null && (

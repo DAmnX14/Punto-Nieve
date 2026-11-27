@@ -84,7 +84,7 @@ export function Catalogo() {
                 type="search"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                placeholder="Buscar tortas, alfajores, empanadas…"
+                placeholder="Buscar pan dulce, tartas, alfajores…"
                 className="campo rounded-full border-transparent pl-12 shadow-sm"
               />
             </label>
@@ -117,7 +117,7 @@ export function Catalogo() {
             {panel && (
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                 <div className="mt-3 grid gap-5 rounded-3xl bg-white p-5 shadow-sm md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end">
-                  <div>
+                  {maxPrecio > 0 ? <div>
                     <label htmlFor="rango-precio" className="etiqueta-campo flex justify-between">
                       Precio máximo <span className="font-display text-nieve-900">{precio(topeActual)}</span>
                     </label>
@@ -131,7 +131,7 @@ export function Catalogo() {
                       onChange={(e) => setPrecioMax(Number(e.target.value) >= maxPrecio ? null : Number(e.target.value))}
                       className="w-full accent-nieve-700"
                     />
-                  </div>
+                  </div> : <p className="text-sm text-nieve-500">Precios a consultar por WhatsApp.</p>}
                   <Interruptor activo={soloDisponibles} cambiar={setSoloDisponibles} texto="Solo disponibles" />
                   <Interruptor activo={soloDestacados} cambiar={setSoloDestacados} texto="Solo destacados" />
                   <button onClick={limpiar} className="btn-fantasma justify-self-start">

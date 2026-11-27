@@ -15,6 +15,8 @@ interface CartCtx {
   total: number;
   /** hay productos con precio "a consultar" */
   hayAConsultar: boolean;
+  /** todos los productos son a consultar: el total se confirma por WhatsApp */
+  soloConsulta: boolean;
   agregar: (id: string, cantidad?: number) => void;
   quitar: (id: string) => void;
   cambiarCantidad: (id: string, delta: number) => void;
@@ -81,6 +83,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     cantidadTotal: lineas.reduce((a, l) => a + l.cantidad, 0),
     total: lineas.reduce((a, l) => a + l.subtotal, 0),
     hayAConsultar: lineas.some((l) => l.producto.precio == null),
+    soloConsulta: lineas.length > 0 && lineas.every((l) => l.producto.precio == null),
     agregar,
     quitar,
     cambiarCantidad,

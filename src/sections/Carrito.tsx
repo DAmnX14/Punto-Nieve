@@ -7,7 +7,7 @@ import { precio } from '../lib/format';
 import { useState } from 'react';
 
 export function Carrito() {
-  const { lineas, total, cantidadTotal, hayAConsultar, abierto, setAbierto, cambiarCantidad, quitar, vaciar, setCheckoutAbierto } = useCart();
+  const { lineas, total, cantidadTotal, hayAConsultar, soloConsulta, abierto, setAbierto, cambiarCantidad, quitar, vaciar, setCheckoutAbierto } = useCart();
   const [confirmarVaciar, setConfirmarVaciar] = useState(false);
   const cerrar = () => { setAbierto(false); setConfirmarVaciar(false); };
   useBloquearScroll(abierto);
@@ -95,9 +95,9 @@ export function Carrito() {
                 <footer className="safe-bottom space-y-3 border-t border-nieve-100 bg-white px-5 pt-4">
                   <div className="flex items-end justify-between">
                     <span className="font-semibold text-nieve-700">Total</span>
-                    <span className="font-display text-3xl font-bold text-nieve-900">{precio(total)}</span>
+                    <span className="font-display text-3xl font-bold text-nieve-900">{soloConsulta ? 'A consultar' : precio(total)}</span>
                   </div>
-                  {hayAConsultar && <p className="text-xs text-oro-700">+ productos con precio a consultar (se confirman por WhatsApp).</p>}
+                  {hayAConsultar && <p className="text-xs text-oro-700">{soloConsulta ? 'Te confirmamos el total por WhatsApp.' : '+ productos con precio a consultar (se confirman por WhatsApp).'}</p>}
                   <button onClick={() => { setAbierto(false); setCheckoutAbierto(true); }} className="btn-primario w-full py-4 text-base">
                     Finalizar pedido <ArrowRight className="h-5 w-5" />
                   </button>

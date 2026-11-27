@@ -5,7 +5,7 @@ import { precio } from '../lib/format';
 
 /** Acceso rápido al carrito en celulares: aparece abajo cuando hay productos, al lado del botón de WhatsApp. */
 export function BarraCarritoMovil() {
-  const { cantidadTotal, total, abierto, checkoutAbierto, setAbierto, pulso } = useCart();
+  const { cantidadTotal, total, soloConsulta, abierto, checkoutAbierto, setAbierto, pulso } = useCart();
   const visible = cantidadTotal > 0 && !abierto && !checkoutAbierto;
   return (
     <AnimatePresence>
@@ -24,7 +24,7 @@ export function BarraCarritoMovil() {
           </motion.span>
           <span className="flex-1 leading-tight">
             <span className="block text-xs text-nieve-100/80">Ver carrito</span>
-            <span className="block font-display text-lg font-bold">{precio(total)}</span>
+            <span className="block font-display text-lg font-bold">{soloConsulta ? 'Precio a consultar' : precio(total)}</span>
           </span>
           <ChevronRight className="h-5 w-5" />
         </motion.button>

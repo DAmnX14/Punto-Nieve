@@ -54,8 +54,9 @@ Se leen cuando se abre la página, así que en el sitio publicado alcanza con ed
 }
 ```
 
-> Los productos y precios cargados son **de ejemplo**: reemplazalos por los reales.
-> Mientras un producto no tenga foto, se muestra una ilustración de marca con la leyenda “Foto próximamente” (nunca imágenes genéricas de internet).
+> Los productos cargados son los reales (con sus fotos), pero **todavía sin precio** (`"precio": null` → “A consultar”).
+> Cuando todo el carrito es “a consultar”, el cliente envía el pedido por WhatsApp y le confirmás el total antes de que transfiera. Al cargar los precios, el flujo pasa a “transferí y enviá el comprobante”.
+> Si un producto no tiene foto, se muestra una ilustración de marca con la leyenda “Foto próximamente” (nunca imágenes genéricas de internet).
 
 **Fotos:** guardalas en `public/images/productos/`. Recomendado: formato `.webp` o `.jpg`, horizontales 4:3 o cuadradas, de ~1200 px de ancho. Se muestran sin deformarse (recorte suave centrado).
 

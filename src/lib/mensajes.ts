@@ -11,7 +11,7 @@ export interface DatosPedido {
   observaciones: string;
 }
 
-export function mensajePedido(d: DatosPedido, lineas: LineaCarrito[], total: number, config: SiteConfig) {
+export function mensajePedido(d: DatosPedido, lineas: LineaCarrito[], total: number, config: SiteConfig, soloConsulta = false) {
   const l: string[] = [];
   l.push(`Hola, ${config.negocio.nombre}. Quiero confirmar mi pedido.`);
   l.push('');
@@ -28,7 +28,7 @@ export function mensajePedido(d: DatosPedido, lineas: LineaCarrito[], total: num
     );
   });
   l.push('');
-  l.push(`*Total:* ${precio(total)}${lineas.some((x) => x.producto.precio == null) ? ' + productos a consultar' : ''}`);
+  l.push(soloConsulta ? '*Total:* a confirmar' : `*Total:* ${precio(total)}${lineas.some((x) => x.producto.precio == null) ? ' + productos a consultar' : ''}`);
   l.push(`*Entrega:* ${d.entrega === 'retiro' ? 'Retiro personalmente' : 'Envío a domicilio'}`);
   if (d.entrega === 'domicilio') l.push(`*Dirección:* ${d.direccion}`);
   if (d.observaciones.trim()) l.push(`*Observaciones:* ${d.observaciones.trim()}`);
@@ -39,7 +39,7 @@ export function mensajePedido(d: DatosPedido, lineas: LineaCarrito[], total: num
     l.push(`Transferencia a: ${[t.titular, t.alias && `Alias ${t.alias}`, t.cbu && `CBU ${t.cbu}`].filter(Boolean).join(' · ')}`);
   }
   l.push('');
-  l.push('Ya realicé la transferencia. Adjunto el comprobante para confirmar el pedido.');
+  l.push(soloConsulta ? 'Quiero que me confirmen el total para realizar la transferencia.' : 'Ya realicé la transferencia. Adjunto el comprobante para confirmar el pedido.');
   return l.join('\n');
 }
 
