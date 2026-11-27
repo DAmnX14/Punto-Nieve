@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ejemplo-1",
+    "ejemplo": true,
+    "nombre": "Reseña de ejemplo",
+    "estrellas": 5,
+    "comentario": "Este es un texto de muestra para ver cómo se verá la sección. Reemplazalo por opiniones reales de tus clientes en public/data/resenas.json.",
+    "fecha": null,
+    "avatar": null
+  },
+  {
+    "id": "ejemplo-2",
+    "ejemplo": true,
+    "nombre": "Reseña de ejemplo",
+    "estrellas": 5,
+    "comentario": "Texto de muestra. Cada reseña tiene nombre, estrellas, comentario y, opcionalmente, fecha y foto.",
+    "fecha": null,
+    "avatar": null
+  },
+  {
+    "id": "ejemplo-3",
+    "ejemplo": true,
+    "nombre": "Reseña de ejemplo",
+    "estrellas": 4,
+    "comentario": "Texto de muestra. Para ocultar estas reseñas, borralas del archivo o cambiá \"ejemplo\" y el contenido por datos reales.",
+    "fecha": null,
+    "avatar": null
+  }
+]

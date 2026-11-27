@@ -1,0 +1,11 @@
+[
+  { "id": "dulce", "nombre": "Dulce", "emoji": "🍰" },
+  { "id": "pasteleria", "nombre": "Pastelería", "emoji": "🥐" },
+  { "id": "tortas", "nombre": "Tortas", "emoji": "🎂" },
+  { "id": "postres", "nombre": "Postres", "emoji": "🧁" },
+  { "id": "reposteria", "nombre": "Repostería", "emoji": "🍪" },
+  { "id": "salado", "nombre": "Salado", "emoji": "🥪" },
+  { "id": "comidas", "nombre": "Comidas", "emoji": "🥟" },
+  { "id": "especialidades", "nombre": "Especialidades", "emoji": "🍕" },
+  { "id": "eventos", "nombre": "Eventos y encargos", "emoji": "🎁" }
+]

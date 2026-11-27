@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-crema-50 font-sans text-nieve-950 antialiased; }
+  h1, h2, h3, h4 { @apply font-display; font-optical-sizing: auto; }
+  :focus-visible { @apply outline-none ring-2 ring-oro-400 ring-offset-2 ring-offset-crema-50; }
+  ::selection { @apply bg-oro-200 text-nieve-950; }
+  input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; }
+}
+
+@layer components {
+  .contenedor { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .btn { @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-all duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primario { @apply btn bg-nieve-800 text-crema-50 shadow-suave hover:-translate-y-0.5 hover:bg-nieve-700 hover:shadow-elev; }
+  .btn-oro { @apply btn bg-oro-400 text-nieve-950 shadow-suave hover:-translate-y-0.5 hover:bg-oro-300; }
+  .btn-frutilla { @apply btn bg-frutilla-500 text-white shadow-suave hover:-translate-y-0.5 hover:bg-frutilla-600; }
+  .btn-whatsapp { @apply btn bg-[#1FAF5A] text-white shadow-suave hover:-translate-y-0.5 hover:bg-[#189a4e]; }
+  .btn-borde { @apply btn border-2 border-nieve-800/15 bg-white/70 text-nieve-800 backdrop-blur hover:border-nieve-800/40 hover:bg-white; }
+  .btn-fantasma { @apply btn px-4 text-nieve-700 hover:bg-nieve-50; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200; }
+
+  .campo { @apply w-full rounded-2xl border-2 border-nieve-100 bg-white px-4 py-3 text-[0.95rem] text-nieve-950 placeholder:text-nieve-400/70 transition focus:border-nieve-400 focus:outline-none focus:ring-4 focus:ring-nieve-100; }
+  .campo-error { @apply border-frutilla-400 focus:border-frutilla-500 focus:ring-frutilla-100; }
+  .etiqueta-campo { @apply mb-1.5 block text-sm font-semibold text-nieve-800; }
+
+  .tarjeta { @apply rounded-3xl bg-white shadow-card; }
+
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-oro-600; }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .text-balance { text-wrap: balance; }
+  .fondo-puntos {
+    background-image: radial-gradient(rgba(201, 164, 106, 0.35) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  .fondo-papel {
+    background-color: #fdfbf6;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(201,164,106,.10), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(90,151,160,.10), transparent 45%);
+  }
+  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
