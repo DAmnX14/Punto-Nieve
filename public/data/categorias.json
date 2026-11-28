@@ -11,6 +11,11 @@
       "emoji": "🥐"
     },
     {
+      "id": "tartas",
+      "nombre": "Tartas",
+      "emoji": "🥧"
+    },
+    {
       "id": "tortas",
       "nombre": "Tortas",
       "emoji": "🎂"
@@ -37,8 +42,8 @@
     },
     {
       "id": "especialidades",
-      "nombre": "Especialidades",
-      "emoji": "🍕"
+      "nombre": "Escabeches",
+      "emoji": "🫙"
     },
     {
       "id": "eventos",
