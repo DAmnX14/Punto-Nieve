@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, SlidersHorizontal, X, RotateCcw } from 'lucide-react';
+import { Search, SlidersHorizontal, X, RotateCcw, ChevronDown } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useUI } from '../context/UIContext';
 import { Encabezado } from '../components/Encabezado';
@@ -8,6 +8,8 @@ import { TarjetaProducto } from '../components/TarjetaProducto';
 import { precio } from '../lib/format';
 
 type Orden = 'popularidad' | 'precio-asc' | 'precio-desc' | 'az';
+
+const POR_PAGINA = 8;
 
 const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -20,6 +22,7 @@ export function Catalogo() {
   const [soloDestacados, setSoloDestacados] = useState(false);
   const [precioMax, setPrecioMax] = useState<number | null>(null);
   const [panel, setPanel] = useState(false);
+  const [visibles, setVisibles] = useState(POR_PAGINA);
 
   const maxPrecio = useMemo(() => Math.max(0, ...productos.map((p) => p.precio ?? 0)), [productos]);
   const topeActual = precioMax ?? maxPrecio;
@@ -53,6 +56,9 @@ export function Catalogo() {
     });
   }, [productos, categoria, busqueda, orden, soloDisponibles, soloDestacados, precioMax]);
 
+  // al cambiar filtros se vuelve a mostrar la primera tanda
+  useEffect(() => setVisibles(POR_PAGINA), [categoria, busqueda, orden, soloDisponibles, soloDestacados, precioMax]);
+
   const filtrosActivos = (soloDisponibles ? 1 : 0) + (soloDestacados ? 1 : 0) + (precioMax != null ? 1 : 0);
   const limpiar = () => {
     setBusqueda('');
@@ -70,9 +76,9 @@ export function Catalogo() {
   ];
 
   return (
-    <section id="catalogo" className="relative bg-crema-100 py-20 md:py-28">
+    <section id="catalogo" className="relative bg-crema-100 py-12 md:py-20">
       <div className="contenedor">
-        <Encabezado eyebrow="Nuestro catálogo" titulo={<>Elegí tu próximo <em className="text-oro-500">favorito</em></>} texto="Explorá todo lo que preparamos, filtrá por categoría y armá tu pedido en pocos pasos." />
+        <Encabezado eyebrow="Nuestro catálogo" titulo={<>Elegí tu próximo <em className="text-oro-500">favorito</em></>} texto="Elegí una categoría, agregá al carrito y hacé tu pedido por WhatsApp." />
 
         {/* buscador + orden */}
         <div className="z-30 md:sticky md:top-[4.5rem] -mx-4 mb-6 bg-crema-100/90 px-4 py-3 backdrop-blur-lg sm:mx-0 sm:rounded-3xl sm:px-0">
@@ -143,7 +149,7 @@ export function Catalogo() {
           </AnimatePresence>
 
           {/* categorías */}
-          <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          <div id="categorias" className="no-scrollbar scroll-mt-28 -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
             {chips.map((c) => {
               const activo = categoria === c.id;
               return (
@@ -167,13 +173,22 @@ export function Catalogo() {
         </p>
 
         {filtrados.length > 0 ? (
-          <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            <AnimatePresence mode="popLayout">
-              {filtrados.map((p) => (
-                <TarjetaProducto key={p.id} producto={p} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <>
+            <motion.div layout className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+              <AnimatePresence mode="popLayout">
+                {filtrados.slice(0, visibles).map((p) => (
+                  <TarjetaProducto key={p.id} producto={p} />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+            {filtrados.length > visibles && (
+              <div className="mt-8 text-center">
+                <button onClick={() => setVisibles((v) => v + POR_PAGINA)} className="btn-borde px-8">
+                  Ver más productos ({filtrados.length - visibles}) <ChevronDown className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+          </>
         ) : (
           <div className="tarjeta mx-auto max-w-md p-10 text-center">
             <div className="text-6xl">🧁</div>

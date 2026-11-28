@@ -19,14 +19,14 @@ export function Hero() {
   const [frase1, ...resto] = config.negocio.eslogan.split(',');
 
   return (
-    <section id="inicio" className="fondo-papel relative overflow-hidden pb-20 pt-28 md:pb-28 md:pt-36">
+    <section id="inicio" className="fondo-papel relative overflow-hidden pb-10 pt-24 md:pb-20 md:pt-32">
       {/* decoración de fondo */}
       <div className="fondo-puntos pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-40 [mask-image:linear-gradient(to_left,black,transparent)]" />
       <Destello className="absolute left-[8%] top-32 h-5 w-5 animate-flotar text-oro-400" />
       <Destello className="absolute bottom-24 left-[45%] h-4 w-4 animate-flotar text-nieve-400 [animation-delay:2s]" />
       <Batidor className="pointer-events-none absolute -left-6 bottom-10 hidden h-28 w-28 -rotate-12 text-nieve-200 md:block" />
 
-      <div className="contenedor relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
+      <div className="contenedor relative grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="min-w-0 text-center lg:text-left">
           <motion.span {...entrada(0)} className="inline-flex items-center gap-2 rounded-full border border-oro-200 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-oro-600 backdrop-blur">
             <ChefHat className="h-4 w-4" /> {config.negocio.subtitulo} artesanal
@@ -47,20 +47,20 @@ export function Hero() {
             )}
           </motion.h1>
 
-          <motion.p {...entrada(0.16)} className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-nieve-700/85 md:text-xl lg:mx-0">
+          <motion.p {...entrada(0.16)} className="mx-auto mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-nieve-700/85 md:text-xl lg:mx-0">
             {config.negocio.descripcion}
           </motion.p>
 
-          <motion.div {...entrada(0.24)} className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            <a href="#catalogo" className="btn-primario px-8 py-4 text-base">
+          <motion.div {...entrada(0.24)} className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+            <a href="#catalogo" className="btn-primario px-8 py-3.5 text-base">
               <ShoppingBag className="h-5 w-5" /> Ver catálogo
             </a>
-            <a href="#encargos" className="btn-oro px-8 py-4 text-base">
+            <a href="#encargos" className="btn-oro px-8 py-3.5 text-base">
               <CalendarHeart className="h-5 w-5" /> Hacer un encargo
             </a>
           </motion.div>
 
-          <motion.ul {...entrada(0.32)} className="mt-10 grid grid-cols-3 gap-3 text-left sm:max-w-lg lg:mx-0 mx-auto">
+          <motion.ul {...entrada(0.32)} className="mt-8 hidden sm:grid grid-cols-3 gap-3 text-left sm:max-w-lg lg:mx-0 mx-auto">
             {[
               { i: HeartHandshake, t: 'Hecho a mano', s: 'con dedicación' },
               { i: CalendarHeart, t: 'Encargos', s: 'para tu fecha' },
@@ -84,7 +84,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto aspect-square w-full max-w-[34rem]"
+          className="relative mx-auto aspect-square w-full max-w-[19rem] sm:max-w-[26rem] lg:max-w-[34rem]"
         >
           <div className="absolute inset-[4%] rounded-full border-2 border-dashed border-oro-300/70 motion-safe:animate-girar-lento" />
           <div className="absolute inset-[11%] rounded-full bg-nieve-800 shadow-elev" />
@@ -109,14 +109,14 @@ export function Hero() {
                     ? { delay: 0.5 + i * 0.15 }
                     : { opacity: { delay: 0.5 + i * 0.15 }, y: { duration: 5 + i, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 } }
                 }
-                className={`absolute ${pos} group rounded-3xl bg-white p-2 shadow-elev transition-transform hover:scale-105`}
+                className={`absolute ${pos} group rounded-2xl bg-white p-1.5 shadow-elev transition-transform hover:scale-105 sm:rounded-3xl sm:p-2 ${i === 2 ? 'hidden sm:block' : ''}`}
               >
                 <div className="aspect-[4/3] overflow-hidden rounded-2xl">
                   <ImagenProducto producto={p} compacto />
                 </div>
                 <div className="px-1.5 pb-1 pt-2">
-                  <p className="truncate text-xs font-bold text-nieve-900 sm:text-sm">{p.nombre}</p>
-                  <p className="text-xs font-semibold text-oro-600">{precio(p.precio)}</p>
+                  <p className="truncate text-[0.7rem] font-bold text-nieve-900 sm:text-sm">{p.nombre}</p>
+                  <p className="truncate text-[0.7rem] font-semibold text-oro-600 sm:text-xs">{precio(p.precio)}</p>
                 </div>
               </motion.a>
             );

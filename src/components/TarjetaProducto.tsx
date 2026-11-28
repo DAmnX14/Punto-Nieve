@@ -37,39 +37,39 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
           <ImagenProducto producto={producto} />
         </div>
         {producto.etiqueta && (
-          <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold shadow-sm ${COLOR_ETIQUETA[producto.etiqueta]}`}>
+          <span className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold shadow-sm sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs ${COLOR_ETIQUETA[producto.etiqueta]}`}>
             {producto.etiqueta}
           </span>
         )}
         {!producto.disponible && (
           <span className="absolute inset-0 grid place-items-center bg-nieve-950/45 backdrop-blur-[2px]">
-            <span className="rounded-full bg-white px-4 py-1.5 text-sm font-bold text-nieve-800">Sin stock por ahora</span>
+            <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-nieve-800 sm:px-4 sm:py-1.5 sm:text-sm">Sin stock</span>
           </span>
         )}
-        <span className="absolute right-3 top-3 grid h-9 w-9 translate-y-1 place-items-center rounded-full bg-white/90 text-nieve-800 opacity-0 shadow-sm transition group-hover:translate-y-0 group-hover:opacity-100">
+        <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-nieve-800 shadow-sm transition sm:right-3 sm:top-3 sm:h-9 sm:w-9 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
           <Eye className="h-4 w-4" />
         </span>
       </button>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
         {cat && (
-          <span className="text-xs font-bold uppercase tracking-wider text-oro-600">
+          <span className="hidden text-xs font-bold uppercase tracking-wider text-oro-600 sm:block">
             {cat.emoji} {cat.nombre}
           </span>
         )}
-        <h3 className="mt-1.5 text-xl font-semibold leading-snug text-nieve-900">{producto.nombre}</h3>
-        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-nieve-600">{producto.descripcion}</p>
-        <div className="mt-4 flex items-baseline gap-2">
-          <span className={`font-display text-2xl font-bold ${producto.precio == null ? "text-lg text-nieve-600" : "text-nieve-900"}`}>
+        <h3 className="text-[0.95rem] font-semibold leading-snug text-nieve-900 sm:mt-1.5 sm:text-xl">{producto.nombre}</h3>
+        <p className="mt-2 hidden flex-1 text-sm leading-relaxed text-nieve-600 sm:line-clamp-2">{producto.descripcion}</p>
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2 sm:mt-4 sm:pt-0">
+          <span className={`font-display font-bold ${producto.precio == null ? 'text-sm text-nieve-600 sm:text-lg' : 'text-lg text-nieve-900 sm:text-2xl'}`}>
             {precio(producto.precio)}
           </span>
           {producto.precioAnterior && producto.precio != null && (
             <span className="text-sm text-nieve-400 line-through">{precio(producto.precioAnterior)}</span>
           )}
         </div>
-        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
-          <BotonAgregar producto={producto} className="w-full px-4 py-3 group-hover:shadow-suave" />
-          <button onClick={() => verProducto(producto.id)} className="btn-borde px-4 py-3" aria-label={`Ver detalles de ${producto.nombre}`}>
+        <div className="mt-3 grid gap-2 sm:mt-4 sm:grid-cols-[1fr_auto]">
+          <BotonAgregar producto={producto} className="w-full px-3 py-2.5 text-sm group-hover:shadow-suave sm:px-4 sm:py-3 sm:text-[0.95rem]" />
+          <button onClick={() => verProducto(producto.id)} className="btn-borde hidden px-4 py-3 sm:inline-flex" aria-label={`Ver detalles de ${producto.nombre}`}>
             Detalles
           </button>
         </div>

@@ -7,7 +7,6 @@ import { Navbar } from './sections/Navbar';
 import { Hero } from './sections/Hero';
 import { Promociones } from './sections/Promociones';
 import { Destacados } from './sections/Destacados';
-import { Categorias } from './sections/Categorias';
 import { Catalogo } from './sections/Catalogo';
 import { Encargos } from './sections/Encargos';
 import { Resenas } from './sections/Resenas';
@@ -60,7 +59,6 @@ export default function App() {
                 <Hero />
                 <Promociones />
                 <Destacados />
-                <Categorias />
                 <Catalogo />
                 <Encargos />
                 <Resenas />

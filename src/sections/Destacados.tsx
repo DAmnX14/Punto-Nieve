@@ -23,9 +23,9 @@ export function Destacados() {
 
         <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
           {lista.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08} className="w-[78%] shrink-0 snap-center sm:w-[45%] md:w-auto">
+            <Reveal key={p.id} delay={i * 0.08} className="w-[64%] shrink-0 snap-center sm:w-[42%] md:w-auto">
               <article className="group flex h-full flex-col overflow-hidden rounded-4xl bg-crema-50 text-nieve-950 shadow-elev">
-                <button onClick={() => verProducto(p.id)} className="relative aspect-square overflow-hidden" aria-label={`Ver ${p.nombre}`}>
+                <button onClick={() => verProducto(p.id)} className="relative aspect-[4/3] overflow-hidden md:aspect-square" aria-label={`Ver ${p.nombre}`}>
                   <div className="h-full w-full transition-transform duration-500 group-hover:scale-105">
                     <ImagenProducto producto={p} />
                   </div>
@@ -33,8 +33,8 @@ export function Destacados() {
                     {i + 1}
                   </span>
                 </button>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-xl font-semibold text-nieve-900">{p.nombre}</h3>
+                <div className="flex flex-1 flex-col p-4 md:p-5">
+                  <h3 className="text-lg md:text-xl font-semibold text-nieve-900">{p.nombre}</h3>
                   <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-nieve-600">{p.descripcion}</p>
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <span className={`whitespace-nowrap font-display font-bold text-nieve-900 ${p.precio == null ? 'text-lg' : 'text-2xl'}`}>{precio(p.precio)}</span>

@@ -1,4 +1,4 @@
-import { Clock, MapPin, ShoppingBag, CreditCard } from 'lucide-react';
+import { Clock, MapPin } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { Encabezado } from '../components/Encabezado';
 import { Reveal } from '../components/Reveal';
@@ -19,35 +19,23 @@ export function Contacto() {
   const ubicacionTexto = [ubicacion.direccion, ubicacion.ciudad].filter(Boolean).join(', ');
 
   return (
-    <section id="contacto" className="relative bg-crema-100 py-20 md:py-28">
+    <section id="contacto" className="relative bg-crema-100 py-12 md:py-20">
       <div className="contenedor">
-        <Encabezado eyebrow="Contacto" titulo="Hablemos" texto="Escribinos para hacer tu pedido, consultar disponibilidad o pedir algo especial." />
+        <Encabezado eyebrow="Contacto" titulo="Hablemos" texto="Escribinos para pedidos, consultas o algo especial." />
 
-        <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <Reveal className="space-y-3 lg:col-span-1">
+        <Reveal className="tarjeta mx-auto grid max-w-5xl gap-6 p-5 sm:p-8 md:grid-cols-[1fr_1fr] md:gap-10">
+          <div className="space-y-3">
             {botones.map(({ href, texto, detalle, Icono, clase }) => (
-              <a key={texto} href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-3xl bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-card">
-                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${clase} transition group-hover:scale-105`}><Icono className="h-6 w-6" /></span>
+              <a key={texto} href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-2xl bg-crema-50 p-3 transition hover:-translate-y-0.5 hover:shadow-card">
+                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${clase}`}><Icono className="h-6 w-6" /></span>
                 <span>
-                  <span className="block font-display text-xl font-semibold text-nieve-900">{texto}</span>
+                  <span className="block font-display text-lg font-semibold text-nieve-900">{texto}</span>
                   <span className="block text-sm text-nieve-500">{detalle}</span>
                 </span>
               </a>
             ))}
-          </Reveal>
-
-          <Reveal delay={0.08} className="tarjeta p-6">
-            <h3 className="flex items-center gap-3 text-xl font-semibold text-nieve-900"><span className="grid h-10 w-10 place-items-center rounded-xl bg-oro-100 text-oro-700"><Clock className="h-5 w-5" /></span> Horarios de atención</h3>
-            <ul className="mt-5 space-y-3">
-              {config.horarios.map((h) => (
-                <li key={h.dias} className="flex justify-between gap-4 border-b border-dashed border-nieve-100 pb-3 text-sm last:border-0">
-                  <span className="font-semibold text-nieve-800">{h.dias}</span>
-                  <span className="text-right text-nieve-600">{h.horas}</span>
-                </li>
-              ))}
-            </ul>
             {ubicacionTexto && (
-              <div className="mt-5 flex gap-3 rounded-2xl bg-nieve-50 p-4 text-sm text-nieve-700">
+              <div className="flex gap-3 rounded-2xl bg-nieve-50 p-3 text-sm text-nieve-700">
                 <MapPin className="h-5 w-5 shrink-0 text-nieve-600" />
                 <div>
                   <p>{ubicacionTexto}</p>
@@ -55,20 +43,19 @@ export function Contacto() {
                 </div>
               </div>
             )}
-          </Reveal>
-
-          <Reveal delay={0.16} className="rounded-3xl bg-nieve-800 p-6 text-crema-50 shadow-card">
-            <h3 className="flex items-center gap-3 text-xl font-semibold"><span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-oro-300"><ShoppingBag className="h-5 w-5" /></span> Cómo hacer tu pedido</h3>
-            <ol className="mt-5 space-y-4 text-sm">
-              {['Elegí tus productos y agregalos al carrito.', 'Completá tus datos y la modalidad de entrega.', 'Transferí el total a la cuenta indicada.', 'Enviá el pedido y el comprobante por WhatsApp.'].map((t, n) => (
-                <li key={t} className="flex gap-3"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-oro-400 text-xs font-bold text-nieve-950">{n + 1}</span><span className="text-nieve-50/90">{t}</span></li>
+          </div>
+          <div>
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-nieve-900"><Clock className="h-5 w-5 text-oro-600" /> Horarios de atención</h3>
+            <ul className="mt-3 space-y-2">
+              {config.horarios.map((h) => (
+                <li key={h.dias} className="flex justify-between gap-4 border-b border-dashed border-nieve-100 pb-2 text-sm last:border-0">
+                  <span className="font-semibold text-nieve-800">{h.dias}</span>
+                  <span className="text-right text-nieve-600">{h.horas}</span>
+                </li>
               ))}
-            </ol>
-            <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm text-nieve-100/80">
-              {config.pedidosInfo.map((t) => <p key={t} className="flex gap-2"><CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-oro-300" /> {t}</p>)}
-            </div>
-          </Reveal>
-        </div>
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

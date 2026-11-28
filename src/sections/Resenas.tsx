@@ -49,7 +49,7 @@ export function Resenas() {
   };
 
   return (
-    <section id="resenas" className="relative overflow-hidden bg-white py-20 md:py-28">
+    <section id="resenas" className="relative overflow-hidden bg-white py-12 md:py-20">
       <div className="contenedor">
         <Encabezado eyebrow="Reseñas" titulo={<>Lo que dicen nuestros <em className="text-oro-500">clientes</em></>} texto="Cada opinión nos ayuda a seguir mejorando. ¡Gracias por elegirnos!" />
 
