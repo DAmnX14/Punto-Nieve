@@ -1,46 +1,13 @@
 {
-  "negocio": {
-    "nombre": "Punto Nieve",
-    "subtitulo": "Cocina & Pastelería",
-    "eslogan": "Un momento dulce, un sabor inolvidable.",
-    "descripcion": "Elaboramos productos que convierten cada momento en algo especial. Descubrí nuestro catálogo y encontrá tu próximo favorito.",
-    "descripcionCorta": "Cocina y pastelería artesanal, hecha con dedicación para tus momentos especiales.",
-    "moneda": "ARS",
-    "anioCopyright": 2026
-  },
   "whatsapp": {
-    "numero": "",
+    "numero": "3886512125",
     "mensajeConsulta": "Hola, Punto Nieve. Quería hacer una consulta."
   },
-  "redes": {
-    "instagram": "",
-    "facebook": "",
-    "tiktok": ""
-  },
-  "ubicacion": {
-    "direccion": "",
-    "ciudad": "",
-    "mapsUrl": ""
-  },
-  "horarios": [
-    {
-      "dias": "Lunes a viernes",
-      "horas": "A completar"
-    },
-    {
-      "dias": "Sábados",
-      "horas": "A completar"
-    },
-    {
-      "dias": "Domingos y feriados",
-      "horas": "A completar"
-    }
-  ],
   "pago": {
     "transferencia": {
-      "titular": "",
+      "titular": "Jose Nehuen Oscar Martinez",
       "cbu": "",
-      "alias": "",
+      "alias": "Nehuenmartinez09",
       "banco": "",
       "cuit": ""
     },
@@ -57,6 +24,30 @@
       "descripcion": "Entregas a domicilio en zonas cercanas. El costo de envío se coordina por WhatsApp según la zona.",
       "costo": null
     }
+  },
+  "redes": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "horarios": [
+    {
+      "dias": "Lunes a viernes",
+      "horas": "A completar"
+    },
+    {
+      "dias": "Sábados",
+      "horas": "A completar"
+    },
+    {
+      "dias": "Domingos y feriados",
+      "horas": "A completar"
+    }
+  ],
+  "ubicacion": {
+    "direccion": "",
+    "ciudad": "",
+    "mapsUrl": ""
   },
   "encargos": {
     "anticipacionMinimaDias": 0,
@@ -75,5 +66,14 @@
     "Los pedidos se confirman por WhatsApp una vez recibido el comprobante de pago.",
     "Para tortas y pedidos especiales te recomendamos encargar con anticipación.",
     "Los precios pueden variar según disponibilidad de insumos."
-  ]
+  ],
+  "negocio": {
+    "nombre": "Punto Nieve",
+    "subtitulo": "Cocina & Pastelería",
+    "eslogan": "Un momento dulce, un sabor inolvidable.",
+    "descripcion": "Elaboramos productos que convierten cada momento en algo especial. Descubrí nuestro catálogo y encontrá tu próximo favorito.",
+    "descripcionCorta": "Cocina y pastelería artesanal, hecha con dedicación para tus momentos especiales.",
+    "moneda": "ARS",
+    "anioCopyright": 2026
+  }
 }
