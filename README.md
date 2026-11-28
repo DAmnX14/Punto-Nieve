@@ -11,32 +11,41 @@ npm run build    # generar la versión final en la carpeta dist/ (incluye optimi
 npm run preview  # probar la versión final
 ```
 
-La carpeta `dist/` es estática: se puede subir a cualquier hosting (Vercel, Netlify, GitHub Pages, un hosting común, etc.).
+La carpeta `dist/` es estática. El sitio se publica en Vercel (el panel usa las funciones de `api/`).
 
 ## Panel de administración (`/admin`)
 
-En **`https://TU-SITIO.netlify.app/admin`** podés, sin tocar código:
+En **`https://TU-DOMINIO/admin`** podés, sin tocar código:
 
 - **Catálogo:** agregar, editar, ordenar o borrar productos; subir fotos (desde el celular o la compu); poner precios, precio anterior (oferta), categoría, disponible / sin stock, destacado y etiqueta.
 - **Categorías**, **Promociones** (con fechas de inicio y fin), **Reseñas aprobadas**.
 - **Configuración:** WhatsApp, datos bancarios, entregas, redes, horarios, ubicación y textos de la marca.
 
-Al tocar **Publicar → Publicar ahora**, el cambio se guarda en GitHub y Netlify vuelve a publicar la página sola (1–2 minutos).
+Al tocar **Publicar → Publicar ahora**, el cambio se guarda en GitHub y Vercel vuelve a publicar la página sola (1–2 minutos).
 Las fotos se achican y comprimen automáticamente al publicar (`scripts/optimizar-imagenes.mjs`), así que se pueden subir tal cual salen del celular.
 
 Solo pueden entrar las cuentas de GitHub con permiso de escritura en el repositorio.
 
-### Puesta en marcha (una sola vez)
+### Puesta en marcha en Vercel (una sola vez)
 
-1. **Crear la cuenta en Netlify:** entrá a https://app.netlify.com/signup y elegí **“Sign up with GitHub”**.
-2. **Publicar el sitio:** *Add new project → Import an existing project → GitHub →* elegí **Punto-Nieve** y tocá **Deploy**. La configuración ya está en `netlify.toml`. Al terminar te da una dirección tipo `https://algo.netlify.app` (se puede renombrar en *Project configuration → Change project name*).
-3. **Crear la app de login en GitHub:** https://github.com/settings/developers → **New OAuth App**
+El sitio se publica en **Vercel**, conectado al repositorio: cada cambio en `main` (incluidos los del panel) se publica solo.
+El login del panel lo resuelven las funciones `api/auth.js` y `api/callback.js`.
+
+1. **Ver la dirección del sitio:** en https://vercel.com abrí el proyecto **punto-nieve** y copiá el dominio que aparece en *Domains* (ej. `punto-nieve.vercel.app`).
+2. **Crear la app de login en GitHub:** https://github.com/settings/developers → **New OAuth App**
    - *Application name:* `Punto Nieve Admin`
-   - *Homepage URL:* la dirección de Netlify del paso 2
-   - *Authorization callback URL:* `https://api.netlify.com/auth/done`
-   - Registrala, copiá el **Client ID** y generá un **Client secret** (copialo, se muestra una sola vez).
-4. **Conectarla en Netlify:** *Project configuration (o Site configuration) → Access & security → OAuth → Install provider →* **GitHub**, y pegá el Client ID y el Client secret.
-5. Entrá a `https://TU-SITIO.netlify.app/admin` → **Iniciar sesión con GitHub**. ¡Listo!
+   - *Homepage URL:* `https://TU-DOMINIO`
+   - *Authorization callback URL:* `https://TU-DOMINIO/api/callback`
+   - Registrala, copiá el **Client ID** y generá un **Client secret** (se muestra una sola vez).
+3. **Cargar las claves en Vercel:** proyecto → *Settings → Environment Variables* → agregá
+   - `GITHUB_CLIENT_ID` = el Client ID
+   - `GITHUB_CLIENT_SECRET` = el Client secret
+
+   y después *Deployments → (último) → ⋯ → Redeploy* para que las tome.
+4. Entrá a `https://TU-DOMINIO/admin` → **Iniciar sesión con GitHub**. ¡Listo!
+
+> Si cambiás de dominio, actualizá las dos URL de la OAuth App en GitHub.
+> También funciona en Netlify (usa su login propio; ver `netlify.toml`).
 
 ### Probar el panel en la computadora (opcional)
 

@@ -13,7 +13,12 @@
     <script>
       // En la computadora (npm run dev + npx decap-server) se edita sin GitHub.
       var local = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
-      CMS.init({ config: { local_backend: local } });
+      var config = { local_backend: local };
+      // Fuera de Netlify, el login con GitHub lo resuelven las funciones /api/auth y /api/callback (Vercel)
+      if (!local && !/\.netlify\.app$/.test(location.hostname)) {
+        config.backend = { name: 'github', repo: 'DAmnX14/Punto-Nieve', branch: 'main', base_url: location.origin, auth_endpoint: 'api/auth' };
+      }
+      CMS.init({ config: config });
     </script>
   </body>
 </html>

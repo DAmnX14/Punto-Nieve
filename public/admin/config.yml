@@ -1,5 +1,5 @@
 # Panel de administración de Punto Nieve (Decap CMS)
-# Cada cambio que se guarda acá queda en GitHub y Netlify vuelve a publicar la página sola (1-2 minutos).
+# Cada cambio que se guarda acá queda en GitHub y Vercel vuelve a publicar la página sola (1-2 minutos).
 backend:
   name: github
   repo: DAmnX14/Punto-Nieve
