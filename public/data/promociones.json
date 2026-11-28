@@ -1,86 +1,88 @@
-[
-  {
-    "id": "encargos-cumple",
-    "activo": true,
-    "titulo": "¿Se viene un cumple?",
-    "texto": "Encargá tu torta personalizada con la fecha que necesites.",
-    "boton": "Hacer un encargo",
-    "enlace": "#encargos",
-    "emoji": "🎂",
-    "tema": "oro",
-    "desde": null,
-    "hasta": null
-  },
-  {
-    "id": "bandejas",
-    "activo": true,
-    "titulo": "Bandejas para tus reuniones",
-    "texto": "Dulces y saladas, listas para compartir en eventos y celebraciones.",
-    "boton": "Ver catálogo",
-    "enlace": "#catalogo",
-    "emoji": "🎁",
-    "tema": "nieve",
-    "desde": null,
-    "hasta": null
-  },
-  {
-    "id": "navidad",
-    "activo": true,
-    "titulo": "Navidad en Punto Nieve",
-    "texto": "Reservá tus productos para las fiestas con anticipación.",
-    "boton": "Reservar",
-    "enlace": "#encargos",
-    "emoji": "🎄",
-    "tema": "frutilla",
-    "desde": "2026-11-15",
-    "hasta": "2026-12-25"
-  },
-  {
-    "id": "dia-de-la-madre",
-    "activo": false,
-    "titulo": "Día de la Madre",
-    "texto": "Sorprendé a mamá con algo dulce y hecho a mano.",
-    "boton": "Ver catálogo",
-    "enlace": "#catalogo",
-    "emoji": "💐",
-    "tema": "frutilla",
-    "desde": null,
-    "hasta": null
-  },
-  {
-    "id": "san-valentin",
-    "activo": false,
-    "titulo": "San Valentín",
-    "texto": "Regalos dulces para compartir con quien más querés.",
-    "boton": "Ver catálogo",
-    "enlace": "#catalogo",
-    "emoji": "💝",
-    "tema": "frutilla",
-    "desde": "2027-02-01",
-    "hasta": "2027-02-14"
-  },
-  {
-    "id": "pascuas",
-    "activo": false,
-    "titulo": "Pascuas",
-    "texto": "Roscas y huevos de Pascua por encargo.",
-    "boton": "Hacer un encargo",
-    "enlace": "#encargos",
-    "emoji": "🐣",
-    "tema": "oro",
-    "desde": null,
-    "hasta": null
-  },
-  {
-    "id": "dia-del-padre",
-    "activo": false,
-    "titulo": "Día del Padre",
-    "texto": "Un regalo rico para papá.",
-    "boton": "Ver catálogo",
-    "enlace": "#catalogo",
-    "emoji": "🎁",
-    "tema": "nieve",
-    "desde": null,
-    "hasta": null
-  }
-]
+{
+  "promociones": [
+    {
+      "id": "encargos-cumple",
+      "activo": true,
+      "titulo": "¿Se viene un cumple?",
+      "texto": "Encargá tu torta personalizada con la fecha que necesites.",
+      "boton": "Hacer un encargo",
+      "enlace": "#encargos",
+      "emoji": "🎂",
+      "tema": "oro",
+      "desde": null,
+      "hasta": null
+    },
+    {
+      "id": "bandejas",
+      "activo": true,
+      "titulo": "Bandejas para tus reuniones",
+      "texto": "Dulces y saladas, listas para compartir en eventos y celebraciones.",
+      "boton": "Ver catálogo",
+      "enlace": "#catalogo",
+      "emoji": "🎁",
+      "tema": "nieve",
+      "desde": null,
+      "hasta": null
+    },
+    {
+      "id": "navidad",
+      "activo": true,
+      "titulo": "Navidad en Punto Nieve",
+      "texto": "Reservá tus productos para las fiestas con anticipación.",
+      "boton": "Reservar",
+      "enlace": "#encargos",
+      "emoji": "🎄",
+      "tema": "frutilla",
+      "desde": "2026-11-15",
+      "hasta": "2026-12-25"
+    },
+    {
+      "id": "dia-de-la-madre",
+      "activo": false,
+      "titulo": "Día de la Madre",
+      "texto": "Sorprendé a mamá con algo dulce y hecho a mano.",
+      "boton": "Ver catálogo",
+      "enlace": "#catalogo",
+      "emoji": "💐",
+      "tema": "frutilla",
+      "desde": null,
+      "hasta": null
+    },
+    {
+      "id": "san-valentin",
+      "activo": false,
+      "titulo": "San Valentín",
+      "texto": "Regalos dulces para compartir con quien más querés.",
+      "boton": "Ver catálogo",
+      "enlace": "#catalogo",
+      "emoji": "💝",
+      "tema": "frutilla",
+      "desde": "2027-02-01",
+      "hasta": "2027-02-14"
+    },
+    {
+      "id": "pascuas",
+      "activo": false,
+      "titulo": "Pascuas",
+      "texto": "Roscas y huevos de Pascua por encargo.",
+      "boton": "Hacer un encargo",
+      "enlace": "#encargos",
+      "emoji": "🐣",
+      "tema": "oro",
+      "desde": null,
+      "hasta": null
+    },
+    {
+      "id": "dia-del-padre",
+      "activo": false,
+      "titulo": "Día del Padre",
+      "texto": "Un regalo rico para papá.",
+      "boton": "Ver catálogo",
+      "enlace": "#catalogo",
+      "emoji": "🎁",
+      "tema": "nieve",
+      "desde": null,
+      "hasta": null
+    }
+  ]
+}

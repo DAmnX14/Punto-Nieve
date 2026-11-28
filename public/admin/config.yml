@@ -1,0 +1,291 @@
+# Panel de administración de Punto Nieve (Decap CMS)
+# Cada cambio que se guarda acá queda en GitHub y Netlify vuelve a publicar la página sola (1-2 minutos).
+backend:
+  name: github
+  repo: DAmnX14/Punto-Nieve
+  branch: main
+  commit_messages:
+    create: 'Panel: crear {{collection}} "{{slug}}"'
+    update: 'Panel: actualizar {{collection}} "{{slug}}"'
+    delete: 'Panel: borrar {{collection}} "{{slug}}"'
+    uploadMedia: 'Panel: subir foto "{{path}}"'
+    deleteMedia: 'Panel: borrar foto "{{path}}"'
+
+
+locale: es
+site_url: /
+display_url: /
+logo_url: /brand/logo-claro.webp
+
+media_folder: public/images/productos
+public_folder: images/productos
+
+collections:
+  # ───────────────────────── PRODUCTOS ─────────────────────────
+  - name: catalogo
+    label: Catálogo
+    label_singular: Catálogo
+    editor: { preview: false }
+    files:
+      - name: productos
+        label: 🧁 Productos
+        file: public/data/productos.json
+        format: json
+        fields:
+          - name: productos
+            label: Productos
+            label_singular: producto
+            widget: list
+            collapsed: true
+            add_to_top: true
+            summary: '{{fields.nombre}}'
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - name: imagen
+                label: Foto principal
+                widget: image
+                required: false
+                hint: 'Subí la foto desde el celular o la compu. Se optimiza sola al publicar.'
+                choose_url: false
+              - name: imagenes
+                label: Más fotos
+                widget: list
+                required: false
+                field: { name: imagen, label: Foto, widget: image, choose_url: false }
+              - { name: descripcion, label: Descripción, widget: text, required: false }
+              - name: precio
+                label: Precio ($)
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+                hint: 'Solo números, sin puntos ni $. Dejalo vacío para mostrar "A consultar".'
+              - name: precioAnterior
+                label: Precio anterior ($)
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+                hint: 'Opcional. Se muestra tachado (útil para ofertas).'
+              - name: categoria
+                label: Categoría
+                widget: relation
+                collection: categorias
+                file: categorias
+                search_fields: ['categorias.*.nombre']
+                value_field: 'categorias.*.id'
+                display_fields: ['categorias.*.nombre']
+              - { name: disponible, label: Disponible, widget: boolean, default: true, hint: 'Apagado = "Sin stock" (no se puede agregar al carrito).' }
+              - { name: destacado, label: Destacado, widget: boolean, default: false, hint: 'Aparece en "Los favoritos de Punto Nieve" y en el inicio.' }
+              - name: etiqueta
+                label: Etiqueta
+                widget: select
+                required: false
+                options: ['Nuevo', 'Más vendido', 'Recomendado', 'Oferta']
+              - name: popularidad
+                label: Popularidad (1 a 100)
+                widget: number
+                value_type: int
+                min: 1
+                max: 100
+                default: 50
+                required: false
+                hint: 'Ordena el catálogo por "Más populares": más alto, más arriba.'
+              - name: id
+                label: Código interno
+                widget: string
+                required: false
+                hint: 'Opcional. Si lo dejás vacío se arma solo con el nombre.'
+
+  # ───────────────────────── CATEGORÍAS ─────────────────────────
+  - name: categorias
+    label: Categorías
+    editor: { preview: false }
+    files:
+      - name: categorias
+        label: 🗂️ Categorías
+        file: public/data/categorias.json
+        format: json
+        fields:
+          - name: categorias
+            label: Categorías
+            label_singular: categoría
+            widget: list
+            summary: '{{fields.emoji}} {{fields.nombre}}'
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: emoji, label: Emoji, widget: string, hint: 'Un emoji, ej: 🎂' }
+              - { name: id, label: Código, widget: string, pattern: ['^[a-z0-9-]+$', 'Solo minúsculas, números y guiones, sin espacios ni acentos'], hint: 'Palabra corta sin espacios, ej: tortas. No lo cambies si la categoría ya tiene productos.' }
+
+  # ───────────────────────── PROMOCIONES ─────────────────────────
+  - name: promociones
+    label: Promociones
+    editor: { preview: false }
+    files:
+      - name: promociones
+        label: 🎉 Banners de promociones
+        file: public/data/promociones.json
+        format: json
+        media_folder: /public/images/promos
+        public_folder: images/promos
+        fields:
+          - name: promociones
+            label: Banners
+            label_singular: banner
+            widget: list
+            collapsed: true
+            summary: '{{fields.emoji}} {{fields.titulo}} (activo: {{fields.activo}})'
+            fields:
+              - { name: activo, label: Mostrar en la página, widget: boolean, default: true }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: string }
+              - { name: boton, label: Texto del botón, widget: string, default: 'Ver catálogo' }
+              - name: enlace
+                label: El botón lleva a
+                widget: select
+                default: '#catalogo'
+                options:
+                  - { label: Catálogo, value: '#catalogo' }
+                  - { label: Encargos, value: '#encargos' }
+                  - { label: Contacto, value: '#contacto' }
+              - { name: emoji, label: Emoji, widget: string, default: '🎁' }
+              - { name: imagen, label: Imagen (reemplaza al emoji), widget: image, required: false, choose_url: false }
+              - name: tema
+                label: Color
+                widget: select
+                default: oro
+                options:
+                  - { label: Dorado, value: oro }
+                  - { label: Verde Punto Nieve, value: nieve }
+                  - { label: Frutilla, value: frutilla }
+              - { name: desde, label: Mostrar desde, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, picker_utc: false }
+              - { name: hasta, label: Mostrar hasta, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, picker_utc: false }
+              - { name: id, label: Código interno, widget: string, required: false }
+
+  # ───────────────────────── RESEÑAS ─────────────────────────
+  - name: resenas
+    label: Reseñas
+    editor: { preview: false }
+    files:
+      - name: resenas
+        label: ⭐ Reseñas aprobadas
+        file: public/data/resenas.json
+        format: json
+        media_folder: /public/images/resenas
+        public_folder: images/resenas
+        fields:
+          - name: resenas
+            label: Reseñas
+            label_singular: reseña
+            widget: list
+            collapsed: true
+            hint: 'Las reseñas que te llegan por WhatsApp se publican cargándolas acá.'
+            summary: '{{fields.nombre}} · {{fields.estrellas}}★'
+            fields:
+              - { name: nombre, label: Nombre del cliente, widget: string }
+              - { name: estrellas, label: Estrellas (1 a 5), widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { name: comentario, label: Comentario, widget: text }
+              - { name: fecha, label: Fecha, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, picker_utc: false }
+              - { name: avatar, label: Foto, widget: image, required: false, choose_url: false }
+              - { name: ejemplo, label: Es una reseña de muestra, widget: boolean, default: false, hint: 'Dejalo apagado para reseñas reales.' }
+              - { name: id, label: Código interno, widget: string, required: false }
+
+  # ───────────────────────── CONFIGURACIÓN ─────────────────────────
+  - name: configuracion
+    label: Configuración
+    editor: { preview: false }
+    files:
+      - name: config
+        label: ⚙️ Datos del negocio, pagos y entregas
+        file: public/data/config.json
+        format: json
+        fields:
+          - name: whatsapp
+            label: WhatsApp
+            widget: object
+            fields:
+              - name: numero
+                label: Número de WhatsApp
+                widget: string
+                required: false
+                pattern: ['^[0-9]*$', 'Solo números, sin +, espacios ni guiones']
+                hint: 'Formato internacional solo con números. Argentina: 54 + 9 + código de área sin 0 + número sin 15. Ej: 5493511234567'
+              - { name: mensajeConsulta, label: Mensaje del botón de consultas, widget: string }
+          - name: pago
+            label: Pagos
+            widget: object
+            fields:
+              - name: transferencia
+                label: Datos para transferencia
+                widget: object
+                fields:
+                  - { name: titular, label: Titular, widget: string, required: false }
+                  - { name: cbu, label: CBU / CVU, widget: string, required: false }
+                  - { name: alias, label: Alias, widget: string, required: false }
+                  - { name: banco, label: Banco o billetera, widget: string, required: false }
+                  - { name: cuit, label: CUIT / CUIL, widget: string, required: false }
+              - { name: indicacion, label: Indicación para el cliente, widget: text }
+              - { name: incluirDatosEnMensaje, label: Incluir alias/CBU en el mensaje de WhatsApp, widget: boolean }
+          - name: entrega
+            label: Entregas
+            widget: object
+            fields:
+              - name: retiro
+                label: Retiro personalmente
+                widget: object
+                fields:
+                  - { name: habilitado, label: Habilitado, widget: boolean }
+                  - { name: instrucciones, label: Instrucciones de retiro, widget: text }
+              - name: domicilio
+                label: Envío a domicilio
+                widget: object
+                fields:
+                  - { name: habilitado, label: Habilitado, widget: boolean }
+                  - { name: descripcion, label: Descripción, widget: text }
+                  - { name: costo, label: Costo fijo de envío ($), widget: number, value_type: int, required: false, hint: 'Vacío = se coordina por WhatsApp' }
+          - name: redes
+            label: Redes sociales
+            widget: object
+            hint: 'Usuario (ej: @puntonieve) o link completo. Vacío = no se muestra.'
+            fields:
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: tiktok, label: TikTok, widget: string, required: false }
+          - name: horarios
+            label: Horarios de atención
+            label_singular: horario
+            widget: list
+            summary: '{{fields.dias}}: {{fields.horas}}'
+            fields:
+              - { name: dias, label: Días, widget: string }
+              - { name: horas, label: Horario, widget: string }
+          - name: ubicacion
+            label: Ubicación
+            widget: object
+            fields:
+              - { name: direccion, label: Dirección, widget: string, required: false }
+              - { name: ciudad, label: Ciudad, widget: string, required: false }
+              - { name: mapsUrl, label: Link de Google Maps, widget: string, required: false }
+          - name: encargos
+            label: Encargos
+            widget: object
+            fields:
+              - { name: anticipacionMinimaDias, label: Días mínimos de anticipación, widget: number, value_type: int, min: 0, default: 0 }
+              - { name: tipos, label: Tipos de encargo, widget: list, field: { name: tipo, label: Tipo, widget: string } }
+              - { name: nota, label: Aviso, widget: text }
+          - name: pedidosInfo
+            label: Información sobre pedidos
+            widget: list
+            field: { name: texto, label: Texto, widget: string }
+          - name: negocio
+            label: Textos de la marca
+            widget: object
+            collapsed: true
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: subtitulo, label: Subtítulo, widget: string }
+              - { name: eslogan, label: Frase principal, widget: string, hint: 'Lo que va después de la coma se destaca en dorado.' }
+              - { name: descripcion, label: Texto del inicio, widget: text }
+              - { name: descripcionCorta, label: Descripción corta (pie de página), widget: text }
+              - { name: moneda, label: Moneda, widget: hidden, default: ARS }
+              - { name: anioCopyright, label: Año del copyright, widget: number, value_type: int }

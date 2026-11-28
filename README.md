@@ -7,22 +7,54 @@ Sitio hecho con **React + TypeScript + Vite + Tailwind CSS**, íconos **Lucide**
 ```bash
 npm install      # instalar dependencias (una sola vez)
 npm run dev      # ver el sitio en desarrollo (http://localhost:5173)
-npm run build    # generar la versión final en la carpeta dist/
+npm run build    # generar la versión final en la carpeta dist/ (incluye optimizar fotos)
 npm run preview  # probar la versión final
 ```
 
 La carpeta `dist/` es estática: se puede subir a cualquier hosting (Vercel, Netlify, GitHub Pages, un hosting común, etc.).
 
-## Cómo editar el contenido (sin tocar el código)
+## Panel de administración (`/admin`)
 
-Todo el contenido está centralizado en archivos JSON dentro de **`public/data/`**.
-Se leen cuando se abre la página, así que en el sitio publicado alcanza con editar el archivo dentro de `dist/data/` (o en `public/data/` y volver a hacer `npm run build`).
+En **`https://TU-SITIO.netlify.app/admin`** podés, sin tocar código:
+
+- **Catálogo:** agregar, editar, ordenar o borrar productos; subir fotos (desde el celular o la compu); poner precios, precio anterior (oferta), categoría, disponible / sin stock, destacado y etiqueta.
+- **Categorías**, **Promociones** (con fechas de inicio y fin), **Reseñas aprobadas**.
+- **Configuración:** WhatsApp, datos bancarios, entregas, redes, horarios, ubicación y textos de la marca.
+
+Al tocar **Publicar → Publicar ahora**, el cambio se guarda en GitHub y Netlify vuelve a publicar la página sola (1–2 minutos).
+Las fotos se achican y comprimen automáticamente al publicar (`scripts/optimizar-imagenes.mjs`), así que se pueden subir tal cual salen del celular.
+
+Solo pueden entrar las cuentas de GitHub con permiso de escritura en el repositorio.
+
+### Puesta en marcha (una sola vez)
+
+1. **Crear la cuenta en Netlify:** entrá a https://app.netlify.com/signup y elegí **“Sign up with GitHub”**.
+2. **Publicar el sitio:** *Add new project → Import an existing project → GitHub →* elegí **Punto-Nieve** y tocá **Deploy**. La configuración ya está en `netlify.toml`. Al terminar te da una dirección tipo `https://algo.netlify.app` (se puede renombrar en *Project configuration → Change project name*).
+3. **Crear la app de login en GitHub:** https://github.com/settings/developers → **New OAuth App**
+   - *Application name:* `Punto Nieve Admin`
+   - *Homepage URL:* la dirección de Netlify del paso 2
+   - *Authorization callback URL:* `https://api.netlify.com/auth/done`
+   - Registrala, copiá el **Client ID** y generá un **Client secret** (copialo, se muestra una sola vez).
+4. **Conectarla en Netlify:** *Project configuration (o Site configuration) → Access & security → OAuth → Install provider →* **GitHub**, y pegá el Client ID y el Client secret.
+5. Entrá a `https://TU-SITIO.netlify.app/admin` → **Iniciar sesión con GitHub**. ¡Listo!
+
+### Probar el panel en la computadora (opcional)
+
+```bash
+npm run dev      # en una terminal
+npm run admin    # en otra terminal
+```
+Abrí `http://localhost:5173/admin/index.html`: los cambios se guardan directo en los archivos, sin GitHub.
+
+## Dónde se guarda el contenido
+
+Todo está centralizado en archivos JSON dentro de **`public/data/`** (el panel los edita por vos):
 
 | Archivo | Qué contiene |
 |---|---|
 | `config.json` | WhatsApp, redes, horarios, ubicación, **datos bancarios**, opciones de entrega, tipos de encargo, textos generales |
 | `productos.json` | Catálogo: nombre, descripción, precio, categoría, foto, disponibilidad, destacado, etiqueta |
-| `categorias.json` | Categorías (id, nombre, emoji). Se pueden agregar, quitar o renombrar |
+| `categorias.json` | Categorías (id, nombre, emoji) |
 | `promociones.json` | Banners promocionales (activar/desactivar, rango de fechas opcional) |
 | `resenas.json` | Reseñas aprobadas que se muestran en el carrusel |
 
@@ -36,6 +68,8 @@ Se leen cuando se abre la página, así que en el sitio publicado alcanza con ed
 - `entrega.domicilio.costo`: número fijo de envío, o `null` para coordinarlo por WhatsApp.
 
 ### Productos
+
+Formato de cada producto dentro de `{ "productos": [ … ] }`:
 
 ```json
 {
@@ -58,12 +92,12 @@ Se leen cuando se abre la página, así que en el sitio publicado alcanza con ed
 > Cuando todo el carrito es “a consultar”, el cliente envía el pedido por WhatsApp y le confirmás el total antes de que transfiera. Al cargar los precios, el flujo pasa a “transferí y enviá el comprobante”.
 > Si un producto no tiene foto, se muestra una ilustración de marca con la leyenda “Foto próximamente” (nunca imágenes genéricas de internet).
 
-**Fotos:** guardalas en `public/images/productos/`. Recomendado: formato `.webp` o `.jpg`, horizontales 4:3 o cuadradas, de ~1200 px de ancho. Se muestran sin deformarse (recorte suave centrado).
+**Fotos:** se suben desde el panel (quedan en `public/images/productos/`). Mejor horizontales 4:3 o cuadradas; se muestran sin deformarse (recorte suave centrado).
 
 ### Reseñas
 
 `resenas.json` trae 3 reseñas **de muestra** marcadas con `"ejemplo": true` (se ven con la etiqueta “Texto de muestra”). Borralas y cargá solo opiniones reales.
-Cuando un cliente usa “Dejar mi reseña”, la opinión **no se publica sola**: se envía por WhatsApp al emprendimiento para aprobarla. Para publicarla, agregala a `resenas.json`.
+Cuando un cliente usa “Dejar mi reseña”, la opinión **no se publica sola**: se envía por WhatsApp al emprendimiento para aprobarla. Para publicarla, cargala en el panel (*Reseñas*).
 
 ### Promociones
 
@@ -93,4 +127,4 @@ src/
   components/       piezas reutilizables (tarjetas, modal, campos, calendario…)
 ```
 
-Para sumar un **panel administrativo** en el futuro, solo hay que reemplazar `cargarDatos()` en `src/lib/api.ts` por llamadas a un backend; el resto del sitio no cambia.
+El panel es [Decap CMS](https://decapcms.org) (`public/admin/`). Si más adelante se necesita una base de datos (cambios instantáneos, historial de pedidos), alcanza con reemplazar `cargarDatos()` en `src/lib/api.ts`; el resto del sitio no cambia.

@@ -10,7 +10,6 @@
   },
   "whatsapp": {
     "numero": "",
-    "_ayuda": "Número en formato internacional sin +, espacios ni guiones. Ej. Argentina: 5493511234567 (54 + 9 + código de área sin 0 + número sin 15)",
     "mensajeConsulta": "Hola, Punto Nieve. Quería hacer una consulta."
   },
   "redes": {
@@ -24,9 +23,18 @@
     "mapsUrl": ""
   },
   "horarios": [
-    { "dias": "Lunes a viernes", "horas": "A completar" },
-    { "dias": "Sábados", "horas": "A completar" },
-    { "dias": "Domingos y feriados", "horas": "A completar" }
+    {
+      "dias": "Lunes a viernes",
+      "horas": "A completar"
+    },
+    {
+      "dias": "Sábados",
+      "horas": "A completar"
+    },
+    {
+      "dias": "Domingos y feriados",
+      "horas": "A completar"
+    }
   ],
   "pago": {
     "transferencia": {

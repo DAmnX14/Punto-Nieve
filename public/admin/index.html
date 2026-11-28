@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Panel · Punto Nieve</title>
+    <link rel="icon" type="image/png" href="../brand/favicon.png" />
+  </head>
+  <body>
+    <script>window.CMS_MANUAL_INIT = true;</script>
+    <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+    <script>
+      // En la computadora (npm run dev + npx decap-server) se edita sin GitHub.
+      var local = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
+      CMS.init({ config: { local_backend: local } });
+    </script>
+  </body>
+</html>
