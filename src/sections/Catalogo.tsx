@@ -81,7 +81,7 @@ export function Catalogo() {
         <Encabezado eyebrow="Nuestro catálogo" titulo={<>Elegí tu próximo <em className="text-oro-500">favorito</em></>} texto="Elegí una categoría, agregá al carrito y hacé tu pedido por WhatsApp." />
 
         {/* buscador + orden */}
-        <div className="z-30 md:sticky md:top-[4.5rem] -mx-4 mb-6 bg-crema-100/90 px-4 py-3 backdrop-blur-lg sm:mx-0 sm:rounded-3xl sm:px-0">
+        <div className="mb-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <label className="relative flex-1">
               <span className="sr-only">Buscar productos</span>
