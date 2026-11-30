@@ -32,16 +32,8 @@
   },
   "horarios": [
     {
-      "dias": "Lunes a viernes",
-      "horas": "A completar"
-    },
-    {
-      "dias": "Sábados",
-      "horas": "A completar"
-    },
-    {
-      "dias": "Domingos y feriados",
-      "horas": "A completar"
+      "dias": "Todos los días",
+      "horas": "Disponibles"
     }
   ],
   "ubicacion": {
