@@ -2,7 +2,7 @@ import { CreditCard, Truck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useUI } from '../context/UIContext';
 import { Logo } from '../components/Logo';
-import { Facebook, Instagram, TikTok, WhatsApp } from '../components/IconosRedes';
+import { Facebook, GitHub, Instagram, TikTok, WhatsApp } from '../components/IconosRedes';
 import { linkWhatsApp } from '../lib/whatsapp';
 import { urlFacebook, urlInstagram, urlTiktok } from '../lib/redes';
 import { ENLACES } from './Navbar';
@@ -66,9 +66,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-center text-xs text-nieve-100/60 md:flex-row md:text-left">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-center text-xs text-nieve-100/60 md:flex-row md:pr-24 md:text-left">
           <p>© {config.negocio.anioCopyright} {config.negocio.nombre} – {config.negocio.subtitulo}. Todos los derechos reservados.</p>
-          <p>Hecho a mano, con mucho cariño.</p>
+          <a
+            href="https://github.com/DAmnX14"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 transition hover:bg-white/10 hover:text-crema-50"
+          >
+            <GitHub className="h-4 w-4" />
+            <span>
+              Desarrollado por <span className="text-oro-300">®</span> <strong className="font-semibold text-crema-50">Damián Tejerina</strong>
+            </span>
+          </a>
         </div>
       </div>
     </footer>
