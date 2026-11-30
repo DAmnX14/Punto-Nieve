@@ -76,7 +76,7 @@ export function Footer() {
           >
             <GitHub className="h-4 w-4" />
             <span>
-              Desarrollado por <span className="text-oro-300">®</span> <strong className="font-semibold text-crema-50">Damián Tejerina</strong>
+              Desarrollado por <strong className="font-semibold text-crema-50">Damián Tejerina</strong><span className="text-oro-300">®</span>
             </span>
           </a>
         </div>
