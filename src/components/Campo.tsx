@@ -14,11 +14,11 @@ function Envoltura({ uid, etiqueta, error, ayuda, opcional, className = '', chil
   return (
     <div className={className}>
       <label htmlFor={`f-${uid}`} className="etiqueta-campo">
-        {etiqueta} {opcional ? <span className="font-normal text-nieve-400">(opcional)</span> : <span className="text-frutilla-500">*</span>}
+        {etiqueta} {opcional ? <span className="font-normal text-nieve-400">(opcional)</span> : <span className="text-error-500">*</span>}
       </label>
       {children}
       {error ? (
-        <p id={`e-${uid}`} className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-frutilla-600">
+        <p id={`e-${uid}`} className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-error-600">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </p>
       ) : (

@@ -113,7 +113,7 @@ export function Catalogo() {
               >
                 <SlidersHorizontal className="h-4 w-4" /> <span className="hidden sm:inline">Filtros</span>
                 {filtrosActivos > 0 && (
-                  <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-frutilla-500 text-[0.65rem] font-bold text-white">{filtrosActivos}</span>
+                  <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-caramelo-500 text-[0.65rem] font-bold text-white">{filtrosActivos}</span>
                 )}
               </button>
             </div>

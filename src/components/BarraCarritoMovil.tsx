@@ -20,7 +20,7 @@ export function BarraCarritoMovil() {
         >
           <motion.span key={pulso} animate={{ scale: [1.25, 1] }} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-oro-400 text-nieve-950">
             <ShoppingBag className="h-5 w-5" />
-            <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-frutilla-500 px-1 text-[0.65rem] font-bold text-white">{cantidadTotal}</span>
+            <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-caramelo-500 px-1 text-[0.65rem] font-bold text-white">{cantidadTotal}</span>
           </motion.span>
           <span className="flex-1 leading-tight">
             <span className="block text-xs text-nieve-100/80">Ver carrito</span>

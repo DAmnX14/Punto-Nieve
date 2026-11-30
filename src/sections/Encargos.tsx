@@ -104,14 +104,14 @@ export function Encargos() {
             </div>
 
             <div>
-              <p className="etiqueta-campo">Fecha del evento o entrega <span className="text-frutilla-500">*</span></p>
+              <p className="etiqueta-campo">Fecha del evento o entrega <span className="text-error-500">*</span></p>
               <button
                 type="button"
                 data-campo="fecha"
                 onClick={() => setCalendario((v) => !v)}
                 aria-expanded={calendario}
                 className={`flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition ${
-                  errores.fecha ? 'border-frutilla-400' : fechaSel ? 'border-nieve-700 bg-nieve-50' : 'border-nieve-100 bg-white hover:border-nieve-300'
+                  errores.fecha ? 'border-error-400' : fechaSel ? 'border-nieve-700 bg-nieve-50' : 'border-nieve-100 bg-white hover:border-nieve-300'
                 }`}
               >
                 <CalendarCheck2 className={`h-5 w-5 shrink-0 ${fechaSel ? 'text-nieve-700' : 'text-nieve-400'}`} />
@@ -129,7 +129,7 @@ export function Encargos() {
                   </motion.div>
                 )}
               </AnimatePresence>
-              {errores.fecha && <p className="mt-1.5 text-sm font-medium text-frutilla-600">{errores.fecha}</p>}
+              {errores.fecha && <p className="mt-1.5 text-sm font-medium text-error-600">{errores.fecha}</p>}
             </div>
 
             <Textarea nombre="descripcion" etiqueta="Descripción del pedido" value={d.descripcion} error={errores.descripcion} onChange={(e) => set('descripcion', e.target.value)} placeholder="Contanos la idea: ocasión, cantidad de personas, estilo…" />
@@ -154,7 +154,7 @@ export function Encargos() {
                         <div className="flex items-center gap-4 rounded-2xl bg-nieve-50 p-3">
                           <img src={foto} alt="Foto de referencia" className="h-20 w-20 rounded-xl object-cover" />
                           <p className="flex-1 text-sm text-nieve-700">Cuando se abra WhatsApp, <strong>adjuntá esta foto en el chat</strong>: no se envía automáticamente.</p>
-                          <button type="button" onClick={() => setFoto(null)} className="grid h-10 w-10 place-items-center rounded-full bg-white text-nieve-600 hover:text-frutilla-600" aria-label="Quitar foto">
+                          <button type="button" onClick={() => setFoto(null)} className="grid h-10 w-10 place-items-center rounded-full bg-white text-nieve-600 hover:text-error-600" aria-label="Quitar foto">
                             <X className="h-4 w-4" />
                           </button>
                         </div>

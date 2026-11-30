@@ -32,7 +32,7 @@ export interface Promocion {
   enlace: string;
   emoji: string;
   imagen?: string;
-  tema: 'oro' | 'nieve' | 'frutilla';
+  tema: 'oro' | 'nieve' | 'caramelo' | 'frutilla';
   desde: string | null;
   hasta: string | null;
 }

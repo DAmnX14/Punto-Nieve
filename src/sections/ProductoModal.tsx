@@ -64,7 +64,7 @@ export function ProductoModal() {
               <p className="mt-3 rounded-2xl bg-oro-50 p-3 text-sm text-oro-700">El precio de este producto se confirma por WhatsApp según tamaño y cantidad.</p>
             )}
 
-            <p className={`mt-5 flex items-center gap-2 text-sm font-semibold ${p.disponible ? 'text-nieve-600' : 'text-frutilla-600'}`}>
+            <p className={`mt-5 flex items-center gap-2 text-sm font-semibold ${p.disponible ? 'text-nieve-600' : 'text-error-600'}`}>
               {p.disponible ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
               {p.disponible ? 'Disponible' : 'Sin stock por el momento'}
             </p>

@@ -8,12 +8,12 @@ import { Destello } from '../components/Decoracion';
 const TEMAS = {
   oro: 'from-oro-300 via-oro-200 to-crema-100 text-nieve-950',
   nieve: 'from-nieve-700 via-nieve-600 to-nieve-500 text-crema-50',
-  frutilla: 'from-frutilla-500 via-frutilla-400 to-oro-300 text-white',
+  caramelo: 'from-caramelo-600 via-caramelo-500 to-oro-300 text-white',
 };
 const BOTON = {
   oro: 'bg-nieve-800 text-crema-50 hover:bg-nieve-700',
   nieve: 'bg-oro-400 text-nieve-950 hover:bg-oro-300',
-  frutilla: 'bg-white text-frutilla-600 hover:bg-crema-50',
+  caramelo: 'bg-white text-caramelo-700 hover:bg-crema-50',
 };
 
 /** Banners promocionales: se muestran los activos y dentro de su rango de fechas (opcional). */
@@ -32,6 +32,7 @@ export function Promociones() {
 
   if (!activas.length) return null;
   const p = activas[i % activas.length];
+  const tema = (p.tema === 'oro' || p.tema === 'nieve' ? p.tema : 'caramelo') as keyof typeof TEMAS;
 
   return (
     <section aria-label="Promociones" className="bg-crema-50 pb-14 pt-2 md:pb-20" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onFocus={() => setPausa(true)} onBlur={() => setPausa(false)}>
@@ -44,7 +45,7 @@ export function Promociones() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative flex min-h-[11rem] flex-col items-start gap-5 bg-gradient-to-r p-7 pb-12 sm:flex-row sm:items-center md:p-10 ${TEMAS[p.tema]}`}
+              className={`relative flex min-h-[11rem] flex-col items-start gap-5 bg-gradient-to-r p-7 pb-12 sm:flex-row sm:items-center md:p-10 ${TEMAS[tema]}`}
             >
               <div className="fondo-puntos pointer-events-none absolute inset-0 opacity-30" />
               {p.imagen ? (
@@ -58,7 +59,7 @@ export function Promociones() {
                 <h3 className="text-2xl font-semibold leading-tight md:text-3xl">{p.titulo}</h3>
                 <p className="mt-1.5 max-w-xl opacity-90">{p.texto}</p>
               </div>
-              <a href={p.enlace} className={`btn relative shrink-0 shadow-suave ${BOTON[p.tema]}`}>
+              <a href={p.enlace} className={`btn relative shrink-0 shadow-suave ${BOTON[tema]}`}>
                 {p.boton} <ArrowRight className="h-4 w-4" />
               </a>
               <Destello className="absolute right-6 top-5 h-5 w-5 opacity-60" />

@@ -25,7 +25,7 @@ export function Calendario({ valor, onChange, minimo, error }: { valor: string; 
     <div
       data-campo="fecha"
       tabIndex={-1}
-      className={`rounded-3xl border-2 bg-white p-4 outline-none ${error ? 'border-frutilla-400' : 'border-nieve-100'}`}
+      className={`rounded-3xl border-2 bg-white p-4 outline-none ${error ? 'border-error-400' : 'border-nieve-100'}`}
     >
       <div className="mb-3 flex items-center justify-between">
         <button

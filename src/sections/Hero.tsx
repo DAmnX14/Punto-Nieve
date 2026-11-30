@@ -39,7 +39,7 @@ export function Hero() {
                 ,{' '}
                 <span className="relative italic text-oro-500 sm:whitespace-nowrap">
                   {resto.join(',').trim()}
-                  <svg aria-hidden viewBox="0 0 300 20" className="absolute -bottom-2 left-0 h-3 w-full text-frutilla-300" preserveAspectRatio="none">
+                  <svg aria-hidden viewBox="0 0 300 20" className="absolute -bottom-2 left-0 h-3 w-full text-caramelo-300" preserveAspectRatio="none">
                     <path d="M2 14C80 4 200 2 298 10" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
                   </svg>
                 </span>

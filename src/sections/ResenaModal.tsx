@@ -68,7 +68,7 @@ export function ResenaModal() {
         <div className="space-y-5">
           <Input nombre="nombre" etiqueta="Tu nombre" value={nombre} error={errores.nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="given-name" />
           <div>
-            <p className="etiqueta-campo">Calificación <span className="text-frutilla-500">*</span></p>
+            <p className="etiqueta-campo">Calificación <span className="text-error-500">*</span></p>
             <div data-campo="estrellas" tabIndex={-1} className="flex items-center gap-3" onMouseLeave={() => setHover(0)}>
               <div className="flex" role="radiogroup" aria-label="Calificación">
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -79,7 +79,7 @@ export function ResenaModal() {
               </div>
               <span className="text-sm font-semibold text-nieve-600">{textos[mostrar]}</span>
             </div>
-            {errores.estrellas && <p className="mt-1.5 text-sm font-medium text-frutilla-600">{errores.estrellas}</p>}
+            {errores.estrellas && <p className="mt-1.5 text-sm font-medium text-error-600">{errores.estrellas}</p>}
           </div>
           <Textarea nombre="comentario" etiqueta="Comentario" rows={4} value={comentario} error={errores.comentario} onChange={(e) => setComentario(e.target.value)} placeholder="¿Qué probaste? ¿Qué te pareció?" maxLength={500} ayuda={`${comentario.length}/500`} />
           <p className="text-xs text-nieve-500">Las reseñas se revisan antes de publicarse en la página.</p>

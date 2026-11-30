@@ -17,7 +17,7 @@
   .btn { @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-all duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-primario { @apply btn bg-nieve-800 text-crema-50 shadow-suave hover:-translate-y-0.5 hover:bg-nieve-700 hover:shadow-elev; }
   .btn-oro { @apply btn bg-oro-400 text-nieve-950 shadow-suave hover:-translate-y-0.5 hover:bg-oro-300; }
-  .btn-frutilla { @apply btn bg-frutilla-500 text-white shadow-suave hover:-translate-y-0.5 hover:bg-frutilla-600; }
+  .btn-caramelo { @apply btn bg-caramelo-500 text-white shadow-suave hover:-translate-y-0.5 hover:bg-caramelo-600; }
   .btn-whatsapp { @apply btn bg-[#1FAF5A] text-white shadow-suave hover:-translate-y-0.5 hover:bg-[#189a4e]; }
   .btn-borde { @apply btn border-2 border-nieve-800/15 bg-white/70 text-nieve-800 backdrop-blur hover:border-nieve-800/40 hover:bg-white; }
   .btn-fantasma { @apply btn px-4 text-nieve-700 hover:bg-nieve-50; }
@@ -25,7 +25,7 @@
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200; }
 
   .campo { @apply w-full rounded-2xl border-2 border-nieve-100 bg-white px-4 py-3 text-[0.95rem] text-nieve-950 placeholder:text-nieve-400/70 transition focus:border-nieve-400 focus:outline-none focus:ring-4 focus:ring-nieve-100; }
-  .campo-error { @apply border-frutilla-400 focus:border-frutilla-500 focus:ring-frutilla-100; }
+  .campo-error { @apply border-error-400 focus:border-error-500 focus:ring-error-100; }
   .etiqueta-campo { @apply mb-1.5 block text-sm font-semibold text-nieve-800; }
 
   .tarjeta { @apply rounded-3xl bg-white shadow-card; }

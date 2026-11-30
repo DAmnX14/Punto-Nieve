@@ -11,7 +11,7 @@ export const COLOR_ETIQUETA: Record<string, string> = {
   Nuevo: 'bg-nieve-700 text-white',
   'Más vendido': 'bg-oro-400 text-nieve-950',
   Recomendado: 'bg-white text-nieve-800',
-  Oferta: 'bg-frutilla-500 text-white',
+  Oferta: 'bg-caramelo-500 text-white',
 };
 
 export function TarjetaProducto({ producto }: { producto: Producto }) {

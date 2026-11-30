@@ -5,9 +5,9 @@ import { useStore } from '../context/StoreContext';
 
 const FONDOS = [
   'from-nieve-100 via-crema-100 to-oro-100',
-  'from-frutilla-50 via-crema-100 to-oro-100',
+  'from-caramelo-50 via-crema-100 to-oro-100',
   'from-oro-100 via-crema-50 to-nieve-100',
-  'from-nieve-50 via-frutilla-50 to-crema-200',
+  'from-nieve-50 via-caramelo-50 to-crema-200',
 ];
 
 /**

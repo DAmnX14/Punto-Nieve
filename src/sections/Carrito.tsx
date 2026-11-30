@@ -69,7 +69,7 @@ export function Carrito() {
                         <div className="flex min-w-0 flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
                             <h3 className="font-sans text-[0.95rem] font-bold leading-snug text-nieve-900">{p.nombre}</h3>
-                            <button onClick={() => quitar(p.id)} className="-mr-1 -mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-nieve-400 transition hover:bg-frutilla-50 hover:text-frutilla-600" aria-label={`Eliminar ${p.nombre}`}>
+                            <button onClick={() => quitar(p.id)} className="-mr-1 -mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-nieve-400 transition hover:bg-error-50 hover:text-error-600" aria-label={`Eliminar ${p.nombre}`}>
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
@@ -106,11 +106,11 @@ export function Carrito() {
                     {confirmarVaciar ? (
                       <span className="flex items-center gap-1 text-sm">
                         ¿Seguro?
-                        <button onClick={() => { vaciar(); setConfirmarVaciar(false); }} className="rounded-full px-3 py-2 font-bold text-frutilla-600 hover:bg-frutilla-50">Sí, vaciar</button>
+                        <button onClick={() => { vaciar(); setConfirmarVaciar(false); }} className="rounded-full px-3 py-2 font-bold text-error-600 hover:bg-error-50">Sí, vaciar</button>
                         <button onClick={() => setConfirmarVaciar(false)} className="rounded-full px-3 py-2 font-semibold text-nieve-600 hover:bg-nieve-50">No</button>
                       </span>
                     ) : (
-                      <button onClick={() => setConfirmarVaciar(true)} className="btn-fantasma px-2 text-sm text-frutilla-600 hover:bg-frutilla-50">
+                      <button onClick={() => setConfirmarVaciar(true)} className="btn-fantasma px-2 text-sm text-error-600 hover:bg-error-50">
                         <Trash2 className="h-4 w-4" /> Vaciar carrito
                       </button>
                     )}

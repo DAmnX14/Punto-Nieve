@@ -10,7 +10,10 @@ export default {
         },
         oro: { 50: '#FBF6EC', 100: '#F4E9D2', 200: '#E8D6AE', 300: '#D9BD85', 400: '#C9A46A', 500: '#B88F4F', 600: '#9C7640', 700: '#7C5C33' },
         crema: { 50: '#FDFBF6', 100: '#F8F4E8', 200: '#F1E9D4', 300: '#E6D9BA' },
-        frutilla: { 50: '#FDF0F2', 100: '#FADDE3', 300: '#F09BAC', 400: '#E7748B', 500: '#D9546F', 600: '#BF3E5A', 700: '#9C2F48' },
+        // acento cálido de la marca (dulce de leche)
+        caramelo: { 50: '#FBF3EA', 100: '#F5E2CC', 200: '#EBC9A3', 300: '#DFAA76', 400: '#CF8F52', 500: '#C07A3E', 600: '#A26330', 700: '#7F4C26' },
+        // solo para errores y acciones de borrar
+        error: { 50: '#FEF2F2', 100: '#FDE2E1', 300: '#F4A3A0', 400: '#E5736F', 500: '#D14B47', 600: '#B3362F', 700: '#8F2A24' },
         cacao: { 700: '#5B3A2E', 900: '#3A251D' },
       },
       fontFamily: {

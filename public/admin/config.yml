@@ -157,7 +157,7 @@ collections:
                 options:
                   - { label: Dorado, value: oro }
                   - { label: Verde Punto Nieve, value: nieve }
-                  - { label: Frutilla, value: frutilla }
+                  - { label: Caramelo, value: caramelo }
               - { name: desde, label: Mostrar desde, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, picker_utc: false }
               - { name: hasta, label: Mostrar hasta, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, picker_utc: false }
               - { name: id, label: Código interno, widget: string, required: false }

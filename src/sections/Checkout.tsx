@@ -135,7 +135,7 @@ export function Checkout() {
                 <Input nombre="telefono" etiqueta="Número de teléfono" type="tel" inputMode="tel" autoComplete="tel" value={cliente.telefono} error={errores.telefono} onChange={(e) => setCliente({ ...cliente, telefono: e.target.value })} placeholder="Ej: 351 123 4567" />
 
                 <fieldset>
-                  <legend className="etiqueta-campo">Modalidad de entrega <span className="text-frutilla-500">*</span></legend>
+                  <legend className="etiqueta-campo">Modalidad de entrega <span className="text-error-500">*</span></legend>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {retiro.habilitado && (
                       <OpcionEntrega activo={entrega === 'retiro'} onClick={() => setEntrega('retiro')} icono={<Store className="h-5 w-5" />} titulo="Retiro personalmente" texto="Sin costo de envío" />
@@ -187,14 +187,14 @@ export function Checkout() {
                 <label
                   data-campo="pagado"
                   tabIndex={-1}
-                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-white p-4 transition ${pagado ? 'border-nieve-600' : errores.pagado ? 'border-frutilla-400' : 'border-nieve-100'}`}
+                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 bg-white p-4 transition ${pagado ? 'border-nieve-600' : errores.pagado ? 'border-error-400' : 'border-nieve-100'}`}
                 >
                   <input type="checkbox" checked={pagado} onChange={(e) => { setPagado(e.target.checked); setErrores({}); }} className="mt-0.5 h-5 w-5 shrink-0 accent-nieve-700" />
                   <span className="text-sm text-nieve-800">
                     <strong>Ya realicé la transferencia.</strong> Entiendo que debo adjuntar el comprobante en el chat de WhatsApp y que el pedido se confirma cuando Punto Nieve lo verifique.
                   </span>
                 </label>
-                {errores.pagado && <p className="-mt-3 text-sm font-medium text-frutilla-600">{errores.pagado}</p>}
+                {errores.pagado && <p className="-mt-3 text-sm font-medium text-error-600">{errores.pagado}</p>}
                 </>)}
               </div>
               <div className="md:sticky md:top-0 md:self-start">{resumen}</div>

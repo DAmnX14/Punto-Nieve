@@ -28,7 +28,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               className={`flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-elev ${
-                t.tipo === 'ok' ? 'bg-nieve-900 text-crema-50' : 'bg-frutilla-600 text-white'
+                t.tipo === 'ok' ? 'bg-nieve-900 text-crema-50' : 'bg-error-600 text-white'
               }`}
             >
               {t.tipo === 'ok' ? <CheckCircle2 className="h-4 w-4 text-oro-300" /> : <AlertCircle className="h-4 w-4" />}

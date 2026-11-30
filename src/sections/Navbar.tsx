@@ -89,7 +89,7 @@ export function Navbar() {
                     initial={{ scale: 0.4 }}
                     animate={{ scale: [1.5, 1] }}
                     exit={{ scale: 0 }}
-                    className="absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full bg-frutilla-500 px-1.5 text-xs font-bold text-white ring-2 ring-crema-50"
+                    className="absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full bg-caramelo-500 px-1.5 text-xs font-bold text-white ring-2 ring-crema-50"
                   >
                     {cantidadTotal}
                   </motion.span>
